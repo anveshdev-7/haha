@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flower Animation with p5.js</title>
+  <!-- Load the p5.js library from a CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <style>
+    body { margin:0; overflow:hidden; background:#111; }
+  </style>
+</head>
+<body>
+<script>
+/* ==== CONFIGURATION ==== */
+const petalCount   = 12;          // How many petals around the center
+const petalLength  = 120;         // Length of each petal
+const petalWidth   = 40;          // Width of each petal
+const centerRadius = 30;          // Radius of the flower’s core
+let angleOffset = 0;               // Used for rotation animation
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  angleMode(DEGREES);              // Makes it easier to think in degrees
+  noStroke();
+}
+
+function draw() {
+  background('#111');
+
+  // Move origin to the middle of the canvas
+  translate(width / 2, height / 2);
+  
+  // Slowly rotate the whole flower
+  rotate(angleOffset);
+  angleOffset += 0.2; // Adjust this for faster/slower spin
+
+  // ---- Draw petals ----
+  fill('#FF69B4'); // Hot‑pink petals
+  for (let i = 0; i < petalCount; i++) {
+    push();
+    rotate((360 / petalCount) * i); // Position each petal around the circle
+    drawPetal();
+    pop();
+  }
+
+  // ---- Draw center ----
+  fill('#FFD700'); // Golden center
+  ellipse(0, 0, centerRadius * 2, centerRadius * 2);
+}
+
+/* Helper: draws a single petal at the origin, pointing upward */
+function drawPetal() {
+  beginShape();
+  vertex(0, 0);
+  // Control points create a smooth “leaf” shape
+  bezierVertex(
+    -petalWidth / 2, -petalLength / 3,
+    -petalWidth / 2, -petalLength * 2 / 3,
+    0, -petalLength
+  );
+  bezierVertex(
+    petalWidth / 2, -petalLength * 2 / 3,
+    petalWidth / 2, -petalLength / 3,
+    0, 0
+  );
+  endShape(CLOSE);
+}
+
+/* Keep the canvas full‑screen when the window is resized */
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+</script>
+</body>
+</html>
